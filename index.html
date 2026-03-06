@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CyberShield India — Stay Safe Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #030a03;
+    --card: #080f08;
+    --border: #0d2b0d;
+    --green: #00ff41;
+    --red: #ff3131;
+    --yellow: #ffd700;
+    --white: #e8f5e8;
+    --muted: #3d6b3d;
+    --mono: 'Share Tech Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; cursor: none; }
+  body::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,65,0.015) 2px, rgba(0,255,65,0.015) 4px); pointer-events: none; z-index: 9990; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,255,65,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,65,0.04) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+
+  .cursor { width: 12px; height: 12px; background: var(--green); border-radius: 0; position: fixed; pointer-events: none; z-index: 9999; box-shadow: 0 0 10px var(--green), 0 0 20px var(--green); }
+  .cursor-ring { width: 32px; height: 32px; border: 1.5px solid var(--green); border-radius: 0; position: fixed; pointer-events: none; z-index: 9998; box-shadow: 0 0 8px var(--green); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; border-bottom: 1px solid var(--border); background: rgba(3,10,3,0.95); backdrop-filter: blur(20px); }
+  .logo { font-family: var(--mono); font-size: 1.1rem; color: var(--green); letter-spacing: 2px; text-shadow: 0 0 10px var(--green); }
+  .logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.2s; font-family: var(--mono); }
+  .nav-links a:hover { color: var(--green); text-shadow: 0 0 8px var(--green); }
+  .nav-status { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.72rem; color: var(--green); }
+  .status-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; box-shadow: 0 0 6px var(--green); }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 3rem 4rem; }
+  .terminal-tag { font-family: var(--mono); font-size: 0.8rem; color: var(--green); margin-bottom: 1.5rem; }
+  .terminal-tag::before { content: '> '; opacity: 0.5; }
+  .hero h1 { font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 0.95; letter-spacing: -2px; margin-bottom: 1.5rem; }
+  .hero h1 .green { color: var(--green); text-shadow: 0 0 30px rgba(0,255,65,0.5); }
+  .hero h1 .outline { -webkit-text-stroke: 1.5px var(--white); color: transparent; }
+  .hero-sub { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; }
+  .hero-sub p { color: var(--muted); font-size: 1rem; max-width: 360px; line-height: 1.7; }
+
+  .real-stats-box { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--green); padding: 1.2rem 1.5rem; min-width: 260px; }
+  .rs-label { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 2px; margin-bottom: 0.8rem; }
+  .rs-source { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); opacity: 0.6; margin-top: 0.6rem; }
+  .rs-item { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+  .rs-item:last-of-type { border-bottom: none; }
+  .rs-val { font-family: var(--mono); font-size: 0.85rem; color: var(--green); font-weight: 700; }
+  .rs-key { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+  .hero-btns { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--green); color: #030a03; padding: 0.8rem 2rem; font-weight: 700; font-size: 0.88rem; border: none; cursor: none; transition: all 0.2s; font-family: 'Outfit', sans-serif; text-transform: uppercase; }
+  .btn-primary:hover { box-shadow: 0 0 20px rgba(0,255,65,0.4); transform: translateY(-2px); }
+  .btn-secondary { background: transparent; color: var(--green); padding: 0.8rem 2rem; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: none; transition: all 0.2s; font-family: 'Outfit', sans-serif; text-transform: uppercase; }
+  .btn-secondary:hover { border-color: var(--green); }
+
+  .marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 0.7rem 0; background: var(--card); position: relative; z-index: 1; }
+  .marquee-track { display: flex; gap: 3rem; animation: marquee 35s linear infinite; white-space: nowrap; }
+  .marquee-item { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); flex-shrink: 0; display: flex; align-items: center; gap: 0.8rem; }
+  .marquee-item .dot { color: var(--green); }
+  @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  .section { position: relative; z-index: 1; padding: 5rem 3rem; }
+  .section-header { margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: var(--mono); font-size: 0.7rem; color: var(--green); letter-spacing: 3px; margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+
+  .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filter-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 0.4rem 0.9rem; font-size: 0.72rem; cursor: none; transition: all 0.2s; font-family: var(--mono); letter-spacing: 1px; text-transform: uppercase; }
+  .filter-btn:hover, .filter-btn.active { background: var(--green); color: #030a03; border-color: var(--green); }
+
+  .threats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .threat-card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; position: relative; cursor: none; transition: all 0.25s; }
+  .threat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; transform: scaleY(0); transition: transform 0.25s; transform-origin: bottom; }
+  .threat-card.tdanger::before { background: var(--red); }
+  .threat-card.twarn::before { background: var(--yellow); }
+  .threat-card.tlow::before { background: var(--green); }
+  .threat-card:hover::before { transform: scaleY(1); }
+  .threat-card.tdanger:hover { transform: translateX(4px); box-shadow: -4px 0 20px rgba(255,49,49,0.12); }
+  .threat-card.twarn:hover { transform: translateX(4px); box-shadow: -4px 0 20px rgba(255,215,0,0.1); }
+  .threat-card.tlow:hover { transform: translateX(4px); box-shadow: -4px 0 20px rgba(0,255,65,0.1); }
+  .tc-icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+  .tc-level { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.15rem 0.5rem; margin-bottom: 0.7rem; display: inline-block; }
+  .level-high { background: rgba(255,49,49,0.15); color: var(--red); border: 1px solid rgba(255,49,49,0.3); }
+  .level-med { background: rgba(255,215,0,0.1); color: var(--yellow); border: 1px solid rgba(255,215,0,0.3); }
+  .level-low { background: rgba(0,255,65,0.1); color: var(--green); border: 1px solid rgba(0,255,65,0.2); }
+  .tc-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .tc-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.6; margin-bottom: 0.8rem; }
+  .tc-tips { display: flex; flex-direction: column; }
+  .tc-tip { font-family: var(--mono); font-size: 0.7rem; color: var(--green); padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+  .tc-tip:last-child { border-bottom: none; }
+  .tc-tip::before { content: '> '; opacity: 0.4; }
+
+  .quiz-wrap { background: var(--card); border: 1px solid var(--border); max-width: 680px; margin: 0 auto; }
+  .quiz-header { background: var(--green); color: #030a03; padding: 0.8rem 1.5rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 1px; display: flex; justify-content: space-between; }
+  .quiz-progress-bar { height: 2px; background: var(--border); }
+  .quiz-progress-fill { height: 100%; background: var(--green); transition: width 0.4s; box-shadow: 0 0 8px var(--green); }
+  .quiz-body { padding: 2rem; }
+  .quiz-q-num { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 2px; margin-bottom: 0.6rem; }
+  .quiz-q-text { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.4; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .quiz-opt { background: var(--bg); border: 1px solid var(--border); padding: 0.8rem 1.2rem; cursor: none; font-size: 0.86rem; transition: all 0.2s; display: flex; align-items: center; gap: 1rem; color: var(--white); font-family: 'Outfit', sans-serif; }
+  .quiz-opt:hover { border-color: var(--green); background: rgba(0,255,65,0.04); transform: translateX(4px); }
+  .quiz-opt.selected { border-color: var(--green); background: rgba(0,255,65,0.08); color: var(--green); }
+  .opt-key { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); width: 22px; flex-shrink: 0; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .quiz-back { background: none; border: none; color: var(--muted); font-family: var(--mono); font-size: 0.76rem; cursor: none; }
+  .quiz-back:hover { color: var(--white); }
+  .quiz-next { background: var(--green); color: #030a03; border: none; padding: 0.6rem 1.5rem; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: none; transition: all 0.2s; }
+  .quiz-next:disabled { opacity: 0.2; }
+  .result-wrap { display: none; padding: 2rem; }
+  .result-wrap.show { display: block; }
+  .result-score-wrap { display: flex; align-items: center; gap: 2rem; margin-bottom: 1.5rem; }
+  .result-score { width: 88px; height: 88px; border: 3px solid var(--green); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+  .score-num { font-family: var(--mono); font-size: 1.7rem; font-weight: 700; line-height: 1; }
+  .score-label { font-family: var(--mono); font-size: 0.55rem; color: var(--muted); letter-spacing: 1px; }
+  .result-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .result-desc { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+  .result-tips { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .result-tip { font-family: var(--mono); font-size: 0.72rem; color: var(--green); padding: 0.4rem 0.6rem; background: rgba(0,255,65,0.05); border-left: 2px solid var(--green); }
+  .retake-btn { margin-top: 1.2rem; background: none; border: 1px solid var(--border); color: var(--muted); padding: 0.5rem 1.2rem; font-family: var(--mono); font-size: 0.75rem; cursor: none; transition: all 0.2s; }
+  .retake-btn:hover { border-color: var(--green); color: var(--green); }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .tip-card { background: var(--card); border: 1px solid var(--border); padding: 1.4rem; cursor: none; transition: all 0.2s; }
+  .tip-card:hover { border-color: rgba(0,255,65,0.3); box-shadow: 0 4px 20px rgba(0,255,65,0.06); }
+  .tip-num { font-family: var(--mono); font-size: 2rem; color: var(--border); line-height: 1; margin-bottom: 0.6rem; }
+  .tip-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--green); }
+  .tip-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
+
+  .checker-wrap { background: var(--card); border: 1px solid var(--border); max-width: 660px; }
+  .checker-header { background: var(--green); color: #030a03; padding: 0.7rem 1.2rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1px; }
+  .checker-body { padding: 1.5rem; }
+  .checker-disclaimer { background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.25); padding: 0.9rem 1rem; margin-bottom: 1.2rem; }
+  .checker-disclaimer strong { font-family: var(--mono); font-size: 0.7rem; color: var(--yellow); display: block; margin-bottom: 0.4rem; letter-spacing: 1px; }
+  .checker-disclaimer p { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); line-height: 1.7; }
+  .checker-input-wrap { display: flex; margin-bottom: 0.8rem; }
+  .checker-input { flex: 1; background: var(--bg); border: 1px solid var(--border); border-right: none; padding: 0.8rem 1rem; color: var(--white); font-family: var(--mono); font-size: 0.8rem; outline: none; resize: none; height: 80px; line-height: 1.5; }
+  .checker-input:focus { border-color: var(--green); }
+  .checker-input::placeholder { color: var(--muted); }
+  .checker-btn { background: var(--green); color: #030a03; border: none; padding: 0 1.4rem; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: none; white-space: nowrap; transition: opacity 0.2s; }
+  .checker-btn:hover { opacity: 0.85; }
+  .checker-result { display: none; padding: 1rem; border: 1px solid var(--border); margin-top: 0.6rem; }
+  .checker-result.show { display: block; }
+  .checker-result.safe { border-color: rgba(0,255,65,0.35); background: rgba(0,255,65,0.04); }
+  .checker-result.danger { border-color: rgba(255,49,49,0.4); background: rgba(255,49,49,0.04); }
+  .checker-result.warn { border-color: rgba(255,215,0,0.35); background: rgba(255,215,0,0.04); }
+  .checker-verdict { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .checker-verdict.safe { color: var(--green); }
+  .checker-verdict.danger { color: var(--red); }
+  .checker-verdict.warn { color: var(--yellow); }
+  .checker-msg { color: var(--muted); font-size: 0.8rem; line-height: 1.6; margin-bottom: 0.6rem; }
+  .checker-flags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .flag-red { font-family: var(--mono); font-size: 0.63rem; padding: 0.15rem 0.5rem; background: rgba(255,49,49,0.12); color: var(--red); border: 1px solid rgba(255,49,49,0.3); }
+  .flag-yellow { font-family: var(--mono); font-size: 0.63rem; padding: 0.15rem 0.5rem; background: rgba(255,215,0,0.08); color: var(--yellow); border: 1px solid rgba(255,215,0,0.25); }
+
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  .footer-logo { color: var(--green); font-size: 1rem; text-shadow: 0 0 8px var(--green); }
+
+  @media(max-width:768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .section { padding: 3rem 1.5rem; }
+    footer { flex-direction: column; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="logo">CYBER<span>SHIELD</span>.IN</div>
+  <ul class="nav-links">
+    <li><a href="#threats">Threats</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#checker">Scam Checker</a></li>
+  </ul>
+  <div class="nav-status"><div class="status-dot"></div>SYSTEM SECURE</div>
+</nav>
+
+<section class="hero">
+  <div class="terminal-tag">initializing cybershield_india.exe...</div>
+  <h1>Stay Safe<br/><span class="green">Online.</span><br/><span class="outline">Stay Smart.</span></h1>
+  <div class="hero-sub">
+    <p>India loses crores every day to cybercrime. Learn how to protect yourself, your family and your business — completely free.</p>
+    <div class="real-stats-box">
+      <div class="rs-label">// VERIFIED INDIA STATS</div>
+      <div class="rs-item"><span class="rs-key">Complaints Filed (2023)</span><span class="rs-val">15.9 Lakh</span></div>
+      <div class="rs-item"><span class="rs-key">Annual Loss Estimate</span><span class="rs-val">₹1.25L Cr</span></div>
+      <div class="rs-item"><span class="rs-key">UPI/Banking Fraud Share</span><span class="rs-val">~74%</span></div>
+      <div class="rs-item"><span class="rs-key">Cyber Crime Helpline</span><span class="rs-val">1930</span></div>
+      <div class="rs-source">Source: NCRB Annual Report 2023 · MHA India</div>
+    </div>
+  </div>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Test Your Safety IQ →</button>
+    <button class="btn-secondary" onclick="document.getElementById('threats').scrollIntoView({behavior:'smooth'})">Learn About Threats</button>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="dot">▶</span>PHISHING</div>
+    <div class="marquee-item"><span class="dot">▶</span>UPI FRAUD</div>
+    <div class="marquee-item"><span class="dot">▶</span>RANSOMWARE</div>
+    <div class="marquee-item"><span class="dot">▶</span>IDENTITY THEFT</div>
+    <div class="marquee-item"><span class="dot">▶</span>CYBERBULLYING</div>
+    <div class="marquee-item"><span class="dot">▶</span>SEXTORTION</div>
+    <div class="marquee-item"><span class="dot">▶</span>DEEPFAKES</div>
+    <div class="marquee-item"><span class="dot">▶</span>MALWARE</div>
+    <div class="marquee-item"><span class="dot">▶</span>DARK WEB</div>
+    <div class="marquee-item"><span class="dot">▶</span>JOB SCAMS</div>
+    <div class="marquee-item"><span class="dot">▶</span>DIGITAL ARREST</div>
+    <div class="marquee-item"><span class="dot">▶</span>PHISHING</div>
+    <div class="marquee-item"><span class="dot">▶</span>UPI FRAUD</div>
+    <div class="marquee-item"><span class="dot">▶</span>RANSOMWARE</div>
+    <div class="marquee-item"><span class="dot">▶</span>IDENTITY THEFT</div>
+    <div class="marquee-item"><span class="dot">▶</span>CYBERBULLYING</div>
+    <div class="marquee-item"><span class="dot">▶</span>SEXTORTION</div>
+    <div class="marquee-item"><span class="dot">▶</span>DEEPFAKES</div>
+    <div class="marquee-item"><span class="dot">▶</span>MALWARE</div>
+    <div class="marquee-item"><span class="dot">▶</span>DARK WEB</div>
+    <div class="marquee-item"><span class="dot">▶</span>JOB SCAMS</div>
+    <div class="marquee-item"><span class="dot">▶</span>DIGITAL ARREST</div>
+  </div>
+</div>
+
+<section class="section" id="threats">
+  <div class="section-header">
+    <div class="section-num">01 // KNOW YOUR THREATS</div>
+    <div class="section-title">All Types of Cyber Threats</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterThreats('all',this)">All</button>
+    <button class="filter-btn" onclick="filterThreats('financial',this)">Financial</button>
+    <button class="filter-btn" onclick="filterThreats('personal',this)">Personal</button>
+    <button class="filter-btn" onclick="filterThreats('technical',this)">Technical</button>
+    <button class="filter-btn" onclick="filterThreats('social',this)">Social</button>
+    <button class="filter-btn" onclick="filterThreats('business',this)">Business</button>
+    <button class="filter-btn" onclick="filterThreats('emerging',this)">Emerging</button>
+  </div>
+  <div class="threats-grid" id="threatsGrid"></div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="section-header">
+    <div class="section-num">02 // TEST YOURSELF</div>
+    <div class="section-title">How Safe Are You?</div>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-header"><span>// CYBERSECURITY IQ TEST</span><span id="quizStepLabel">1 / 8</span></div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgress" style="width:0%"></div></div>
+    <div class="quiz-body" id="quizBody"></div>
+    <div class="result-wrap" id="quizResult"></div>
+  </div>
+</section>
+
+<section class="section" id="tips">
+  <div class="section-header">
+    <div class="section-num">03 // PROTECT YOURSELF</div>
+    <div class="section-title">Complete Safety Guide</div>
+  </div>
+  <div class="tips-grid" id="tipsGrid"></div>
+</section>
+
+<section class="section" id="checker">
+  <div class="section-header">
+    <div class="section-num">04 // SCAM DETECTOR</div>
+    <div class="section-title">Is It a Scam?</div>
+  </div>
+  <div class="checker-wrap">
+    <div class="checker-header">// PASTE SUSPICIOUS MESSAGE, LINK OR NUMBER BELOW</div>
+    <div class="checker-body">
+      <div class="checker-disclaimer">
+        <strong>⚠ DISCLAIMER — READ BEFORE USING</strong>
+        <p>This tool uses keyword pattern matching to detect common scam indicators. It is NOT an AI, not a guaranteed detection system, and may miss sophisticated scams or flag legitimate messages. It is a basic awareness aid only. Always use your own judgment. When in doubt — do NOT respond and call 1930 immediately.</p>
+      </div>
+      <div class="checker-input-wrap">
+        <textarea class="checker-input" id="checkerInput" placeholder="Paste suspicious SMS, WhatsApp message, email, link or phone number here..."></textarea>
+        <button class="checker-btn" onclick="checkScam()">SCAN →</button>
+      </div>
+      <div class="checker-result" id="checkerResult"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">CYBERSHIELD.IN</div>
+  <div>© 2025 CyberShield India — Made by S.A.R.T</div>
+  <div>Victim? Call <span style="color:var(--green)">1930</span> or visit <span style="color:var(--green)">cybercrime.gov.in</span></div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx-16+'px'; ring.style.top=ry-16+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// ALL THREATS
+const threats = [
+  // FINANCIAL
+  {cat:'financial',type:'tdanger',icon:'💸',level:'level-high',lt:'HIGH RISK',name:'UPI & Banking Fraud',desc:'Fraudsters pose as bank officials or send fake payment requests to steal money via UPI, NEFT or IMPS.',tips:['Never share UPI PIN — receiving money needs NO PIN','Verify all payment requests before scanning QR codes','Use only official banking apps, never links in SMS','Call your bank directly if you get a suspicious call','Report to 1930 immediately if money is transferred']},
+  {cat:'financial',type:'tdanger',icon:'🎣',level:'level-high',lt:'HIGH RISK',name:'Phishing Attacks',desc:'Fake emails, SMS and websites that look identical to real ones to steal login credentials, OTPs and bank details.',tips:['Check sender email address carefully for typos','Banks/government never ask for OTP via call or SMS','Hover over links to see actual destination URL first','Type website URLs directly into browser — never click links','Use official apps instead of browser links for banking']},
+  {cat:'financial',type:'tdanger',icon:'🏆',level:'level-high',lt:'HIGH RISK',name:'Lottery & Prize Scams',desc:"Told you won a prize you never entered. They ask for processing fees or bank details to transfer the fake winnings.",tips:['You cannot win a contest you never entered','No real prize requires any upfront payment ever','Hang up immediately on any unsolicited prize call','Never share bank details to "receive" money','Report to cybercrime.gov.in']},
+  {cat:'financial',type:'tdanger',icon:'💳',level:'level-high',lt:'HIGH RISK',name:'Credit/Debit Card Fraud',desc:'Criminals steal card details through ATM skimming devices, fake payment pages or data breaches to make unauthorized transactions.',tips:['Always cover keypad when entering PIN at ATMs','Inspect ATM card slots for skimming devices before use','Use virtual cards for all online shopping','Enable transaction alerts via SMS and email','Freeze card immediately if you spot suspicious activity']},
+  {cat:'financial',type:'twarn',icon:'📲',level:'level-med',lt:'MED RISK',name:'Fake Loan App Scams',desc:'Illegal loan apps charge extreme interest, steal your contacts and private photos, then blackmail borrowers publicly.',tips:['Only use RBI-registered lending apps','Check RBI whitelist at rbi.org.in before downloading any loan app','Never grant contacts or media permissions to loan apps','Report illegal apps to RBI Sachet portal and cybercrime.gov.in','Avoid any app that is not on official Play Store or App Store']},
+  {cat:'financial',type:'twarn',icon:'🛒',level:'level-med',lt:'MED RISK',name:'Online Shopping Scams',desc:'Fake e-commerce sites or marketplace sellers collect payment but never deliver, or send counterfeit/empty packages.',tips:['Buy only from established platforms like Amazon or Flipkart','Check seller ratings and reviews carefully before buying','Be very suspicious of prices drastically below market rate','Pay with cash on delivery or credit card for better protection','Screenshot all order confirmations and receipts immediately']},
+  {cat:'financial',type:'twarn',icon:'💼',level:'level-med',lt:'MED RISK',name:'Investment & Crypto Scams',desc:"Promises of guaranteed high returns through fake apps, trading platforms or crypto — commonly called pig butchering scams.",tips:['No investment legally guarantees returns in India','Research any platform on SEBI website before investing','Be very suspicious of strangers offering investment tips online','Cryptocurrency is unregulated — exercise extreme caution','Report suspected investment fraud to SEBI and cybercrime.gov.in']},
+  {cat:'financial',type:'twarn',icon:'🎰',level:'level-med',lt:'MED RISK',name:'Fake Insurance & KYC Scams',desc:'Callers pretend to be from insurance companies or TRAI asking to update KYC or collect fake policy premiums.',tips:['Never share Aadhaar or PAN details on incoming calls','Call the insurance company directly on official number to verify','TRAI does not call individuals about KYC or number blocking','Visit official portals like policybazaar.com to check policies','Report impersonation to IRDAI and cybercrime.gov.in']},
+
+  // PERSONAL
+  {cat:'personal',type:'tdanger',icon:'👤',level:'level-high',lt:'HIGH RISK',name:'Identity Theft',desc:'Criminals steal your Aadhaar, PAN or passport details to open fake bank accounts, take loans or commit fraud in your name.',tips:['Lock Aadhaar biometrics at myaadhaar.uidai.gov.in right now','Use masked Aadhaar for all ID verification requirements','Monitor your CIBIL score monthly for unauthorized loans','Never share Aadhaar or PAN on unverified websites or calls','Check DigiLocker regularly for unauthorized document access']},
+  {cat:'personal',type:'tdanger',icon:'📸',level:'level-high',lt:'HIGH RISK',name:'Sextortion',desc:'Criminals use intimate images — real, edited or AI-generated — to blackmail victims for money, threatening to share publicly.',tips:['Never share intimate content with anyone online ever','Report immediately to cybercrime.gov.in — you are the victim, not the criminal','Do not pay ransom — payment always leads to more demands','Block the blackmailer on all platforms immediately','Save all evidence (screenshots) before blocking for police report']},
+  {cat:'personal',type:'tdanger',icon:'😢',level:'level-high',lt:'HIGH RISK',name:'Cyberbullying & Harassment',desc:'Online harassment, repeated hate messages, doxxing (sharing personal info publicly) or coordinated attacks targeting individuals.',tips:['Document all harassment with dated screenshots immediately','Block and report the abuser on the platform without engaging','File complaint at cybercrime.gov.in under IT Act Section 66A','Talk to a trusted adult, counselor or call iCall: 9152987821','Adjust privacy settings to control who can contact you']},
+  {cat:'personal',type:'tdanger',icon:'👶',level:'level-high',lt:'HIGH RISK',name:'Child Online Safety Threats',desc:'Online predators groom children through games, social media or chat apps — leading to exploitation and abuse.',tips:['Children should never share location, school or daily routine online','Enable parental controls on all devices children use','Teach children about safe vs unsafe secrets openly','Monitor online friendships — especially unknown adults','Report child exploitation to cybercrime.gov.in or call 1098 (Childline)']},
+  {cat:'personal',type:'twarn',icon:'💔',level:'level-med',lt:'MED RISK',name:'Romance Scams',desc:'Fake online relationships built over weeks or months before the "partner" asks for money citing emergencies.',tips:['Always video call before trusting anyone you met only online','Be very suspicious if they consistently avoid meeting in person','Reverse image search their photos at images.google.com','Never send money to someone you have never met in real life','Report fake profiles to the platform and cybercrime.gov.in']},
+  {cat:'personal',type:'twarn',icon:'🔐',level:'level-med',lt:'MED RISK',name:'Account Takeover',desc:'Hackers gain access to your email, social media or banking accounts using stolen credentials to steal data or scam your contacts.',tips:['Enable 2FA on every single account without exception','Use completely unique passwords for each website and app','Check active login sessions on your accounts regularly','Never log into personal accounts on other peoples devices','Keep recovery phone number and email always up to date']},
+  {cat:'personal',type:'twarn',icon:'📵',level:'level-med',lt:'MED RISK',name:'SIM Swap Fraud',desc:'Criminals convince your mobile operator to transfer your number to their SIM, then intercept all your OTPs and banking messages.',tips:['Set a SIM lock PIN with your mobile operator today','Enable app-based 2FA instead of SMS 2FA for all accounts','Contact your telecom immediately if your SIM stops working suddenly','Check your telecom operator app for unauthorized SIM requests','File complaint at cybercrime.gov.in if SIM swap is suspected']},
+
+  // TECHNICAL
+  {cat:'technical',type:'tdanger',icon:'🔒',level:'level-high',lt:'HIGH RISK',name:'Ransomware',desc:'Malware encrypts all your files and demands cryptocurrency payment to restore access. Now targeting hospitals and businesses in India.',tips:['Maintain offline backups on external drives at all times','Never open email attachments from unknown senders','Keep Windows, macOS and all installed software fully updated','Use reputable antivirus software with real-time protection','Never pay the ransom — contact CERT-In at cert-in.org.in and police']},
+  {cat:'technical',type:'tdanger',icon:'📱',level:'level-high',lt:'HIGH RISK',name:'Malware & Spyware',desc:'Malicious software installed silently on devices to steal passwords, record keystrokes, take screenshots or activate cameras.',tips:['Only install apps from official Play Store or App Store','Never sideload APK files from unverified third-party websites','Review all app permissions and deny unnecessary ones immediately','Run full antivirus scans at least once a month','Factory reset device if it behaves unusually or suspiciously']},
+  {cat:'technical',type:'twarn',icon:'📶',level:'level-med',lt:'MED RISK',name:'Public WiFi Attacks (MITM)',desc:'Man-in-the-middle attacks on public WiFi in cafes, airports and malls intercept data between your device and websites.',tips:['Always use a trusted VPN on any public WiFi network','Never do banking or access sensitive accounts on public networks','Ensure websites show HTTPS before entering any personal data','Forget saved public WiFi networks after use in settings','Use your mobile hotspot instead for all sensitive activities']},
+  {cat:'technical',type:'twarn',icon:'🌐',level:'level-med',lt:'MED RISK',name:'Fake Websites & DNS Spoofing',desc:'Attackers create identical copies of real websites or redirect your browser to fake sites that steal login credentials.',tips:['Always type bank and government URLs directly into browser','Check the complete URL in address bar very carefully','Look for slight misspellings like "sbi-india.com" vs "sbi.co.in"','Use browser extensions like uBlock Origin for extra protection','Use Google Public DNS (8.8.8.8) for safer browsing']},
+  {cat:'technical',type:'twarn',icon:'📧',level:'level-med',lt:'MED RISK',name:'Email Spoofing',desc:'Criminals send emails that appear to come from your bank, boss or government body by forging the sender name and address.',tips:['Check the actual email address not just the display name shown','CEOs and managers never urgently ask for gift cards via email','Call to verify before acting on any urgent financial email request','Enable spam filters and be suspicious of requests that bypass them','Businesses should implement DMARC, SPF and DKIM authentication']},
+  {cat:'technical',type:'twarn',icon:'💉',level:'level-med',lt:'MED RISK',name:'Data Breach Exploitation',desc:'Attackers steal millions of username and password combinations from breached websites and use them to access other accounts.',tips:['Use a completely unique password for every single website','Check if your email was breached at haveibeenpwned.com','Change passwords immediately after any data breach notification','Never reuse passwords — use Bitwarden (free) to manage them','Enable breach alerts on your email provider settings']},
+  {cat:'technical',type:'tlow',icon:'🔗',level:'level-low',lt:'EMERGING',name:'Supply Chain Attacks',desc:'Hackers compromise legitimate software updates or third-party tools to infect thousands of devices simultaneously.',tips:['Download software only from official developer websites','Verify checksums or signatures of sensitive software downloads','Keep inventory of all third-party tools your business uses','Monitor for unusual network activity after software updates','Subscribe to CERT-In security alerts at cert-in.org.in']},
+  {cat:'technical',type:'tlow',icon:'📡',level:'level-low',lt:'EMERGING',name:'IoT Device Attacks',desc:'Smart devices like CCTV cameras, smart TVs, routers and printers with default passwords are hacked to spy or launch attacks.',tips:['Always change default passwords on every IoT device','Keep router and smart device firmware regularly updated','Put IoT devices on a separate guest network or VLAN','Disable remote access features you do not actively use','Regularly audit all devices connected to your home network']},
+
+  // SOCIAL
+  {cat:'social',type:'tdanger',icon:'🏛️',level:'level-high',lt:'HIGH RISK',name:'Digital Arrest Scam',desc:'Callers pose as CBI, police, TRAI or customs officers claiming your number or Aadhaar is linked to crime, demanding money.',tips:['Real police NEVER call asking for money — this is always a scam','Real government agencies always communicate in writing officially','Hang up immediately and call 1930 to report','No such legal concept as "digital arrest" exists in India','Record the call number and report it to cybercrime.gov.in']},
+  {cat:'social',type:'tdanger',icon:'🎭',level:'level-high',lt:'HIGH RISK',name:'Deepfakes & AI Voice Fraud',desc:'AI-generated fake videos and cloned voice audio used to impersonate executives, family members or celebrities to demand money.',tips:['Create a secret family code word for all emergency call verification','Always video call back to confirm if an urgent voice call seems odd','Look for unnatural blinking, lip sync issues or face edge glitches','Be especially suspicious of any voice-only urgent money request','Report deepfake fraud to cybercrime.gov.in']},
+  {cat:'social',type:'tdanger',icon:'🧠',level:'level-high',lt:'HIGH RISK',name:'Social Engineering',desc:'Psychological manipulation to make people reveal passwords, transfer money or grant access — often by phone or in person.',tips:['No real authority creates extreme urgency or panic over phone','Always verify caller identity by calling official numbers back','Create a verbal emergency verification code with your family','Never transfer money under any time pressure — take time to verify','Train employees to recognise and report social engineering attempts']},
+  {cat:'social',type:'twarn',icon:'💼',level:'level-med',lt:'MED RISK',name:'Fake Job Scams',desc:'Work from home offers, data entry jobs or overseas job placements that collect registration fees then disappear completely.',tips:['Legitimate employers NEVER ask candidates to pay any fee','Verify company registration on Ministry of Corporate Affairs website','Research any company thoroughly on Glassdoor and LinkedIn','Be very suspicious of salary offers that seem unrealistically high','Report fake job listings to National Cyber Crime Portal']},
+  {cat:'social',type:'twarn',icon:'📣',level:'level-med',lt:'MED RISK',name:'Misinformation & Fake News',desc:'False information spread online to cause public panic, manipulate opinions, influence elections or crash stock prices.',tips:['Verify news on multiple established outlets before sharing','Use fact-checking sites: AltNews.in, Boomlive.in, Factly.in','Check publication date — old news is frequently reshared as new','Reverse image search viral photos to verify their authenticity','Never forward any WhatsApp message without independently verifying it']},
+  {cat:'social',type:'twarn',icon:'🤝',level:'level-med',lt:'MED RISK',name:'Fake Charity Scams',desc:'Fraudulent charity appeals after disasters, religious causes or health crises that pocket donations instead of helping victims.',tips:['Verify charity registration at incometax.gov.in before donating','Only donate through official government disaster relief portals','Search the charity name plus "scam" or "fraud" before donating','Prefer donating directly to established organizations you know','Ask for official 80G receipt — fake charities cannot provide this']},
+
+  // BUSINESS
+  {cat:'business',type:'tdanger',icon:'📨',level:'level-high',lt:'HIGH RISK',name:'Business Email Compromise (BEC)',desc:'Attackers hack or spoof executive emails to instruct finance employees to transfer large amounts to fraudulent accounts.',tips:['Always call to verify any fund transfer request received by email','Implement mandatory dual approval for all large financial transactions','Train finance staff specifically on BEC attack recognition','Use email authentication protocols: DMARC, SPF and DKIM','Set up verbal callback procedures with all regular vendors']},
+  {cat:'business',type:'tdanger',icon:'🔑',level:'level-high',lt:'HIGH RISK',name:'Credential Stuffing',desc:'Using lists of leaked username/password combinations to automatically attack banking and business account logins at scale.',tips:['Enforce unique passwords for every account across the organization','Enable 2FA on all business accounts without exception','Monitor login activity for unusual geographic locations or times','Use a business password manager like 1Password or LastPass','Subscribe to breach notifications at haveibeenpwned.com for your domain']},
+  {cat:'business',type:'twarn',icon:'☁️',level:'level-med',lt:'MED RISK',name:'Cloud Data Breaches',desc:'Misconfigured cloud storage (AWS S3, Google Drive, Azure) accidentally exposes sensitive customer and business data publicly.',tips:['Audit all cloud storage permissions and sharing settings quarterly','Never set cloud storage buckets or drives to public access','Encrypt sensitive data before uploading to any cloud service','Use cloud security posture management (CSPM) tools','Train all employees on proper cloud data sharing practices']},
+  {cat:'business',type:'twarn',icon:'🕵️',level:'level-med',lt:'MED RISK',name:'Insider Threats',desc:'Employees — intentionally or accidentally — leaking or stealing company data, login credentials or intellectual property.',tips:['Apply least-privilege access: employees get only the access they need','Monitor and log access to all sensitive data and systems','Conduct thorough offboarding procedures for departing employees','Use Data Loss Prevention (DLP) software to detect unusual transfers','Create clear written data handling and acceptable use policies']},
+  {cat:'business',type:'twarn',icon:'🔓',level:'level-med',lt:'MED RISK',name:'Vulnerability Exploitation',desc:'Attackers scan for and exploit unpatched security vulnerabilities in company websites, servers or internal software systems.',tips:['Establish a regular patch management schedule for all systems','Conduct quarterly vulnerability scans using tools like Nessus','Run annual penetration testing by certified ethical hackers','Keep an inventory of all software and check for CVE advisories','Subscribe to CERT-In vulnerability alerts at cert-in.org.in']},
+
+  // EMERGING
+  {cat:'emerging',type:'tlow',icon:'🤖',level:'level-low',lt:'EMERGING',name:'AI-Generated Phishing',desc:'AI tools now generate perfectly written, personalized phishing emails with no spelling errors — far harder to detect than old scams.',tips:['Do not rely on spelling errors to identify phishing anymore','Verify all unusual requests through a secondary communication channel','Be suspicious of any email that creates urgency around money or access','Use AI-powered email security tools for business accounts','Train staff that AI phishing looks exactly like legitimate communication']},
+  {cat:'emerging',type:'tlow',icon:'🧬',level:'level-low',lt:'EMERGING',name:'Biometric Data Theft',desc:'Fingerprint, face scan and iris data stolen from apps, leaked databases or unauthorized Aadhaar access to bypass authentication.',tips:['Lock Aadhaar biometrics at myaadhaar.uidai.gov.in immediately','Be cautious about which apps you grant face or fingerprint access','Review biometric permissions on your phone regularly','Biometric data unlike passwords cannot be changed if stolen','Support legislation for strong biometric data protection laws']},
+  {cat:'emerging',type:'tlow',icon:'🌍',level:'level-low',lt:'EMERGING',name:'Dark Web Data Trading',desc:'Stolen personal data — Aadhaar numbers, bank details, health records — is sold on dark web marketplaces to multiple criminals.',tips:['Monitor for your data at haveibeenpwned.com regularly','Use different email addresses for different types of accounts','Never share more personal data than absolutely necessary','Enable credit monitoring through your bank or CIBIL','Report suspected data breaches to CERT-In at cert-in.org.in']},
+  {cat:'emerging',type:'tlow',icon:'🏠',level:'level-low',lt:'EMERGING',name:'Smart Home Hacking',desc:'Compromised smart speakers, cameras, doorbells and home automation systems used to spy on residents or as network entry points.',tips:['Use strong unique passwords on all smart home devices','Keep all smart device firmware updated at all times','Segment smart home devices onto a separate WiFi network','Disable remote access when you are at home and do not need it','Regularly review which apps and accounts can control your devices']},
+];
+
+function renderThreats(filter='all'){
+  const grid=document.getElementById('threatsGrid');
+  grid.innerHTML='';
+  const filtered=filter==='all'?threats:threats.filter(t=>t.cat===filter);
+  filtered.forEach(t=>{
+    const card=document.createElement('div');
+    card.className=`threat-card ${t.type}`;
+    card.innerHTML=`<span class="tc-icon">${t.icon}</span><span class="tc-level ${t.level}">${t.lt}</span><div class="tc-name">${t.name}</div><div class="tc-desc">${t.desc}</div><div class="tc-tips">${t.tips.map(tip=>`<div class="tc-tip">${tip}</div>`).join('')}</div>`;
+    grid.appendChild(card);
+  });
+}
+renderThreats();
+function filterThreats(f,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderThreats(f);}
+
+// QUIZ
+const questions=[
+  {q:"You get an SMS from 'SBI Bank' with a link asking you to verify your account or it will be blocked. What do you do?",opts:["Click the link urgently to verify","Call SBI customer care on the official number to check","Ignore and delete — banks never send such SMS","Reply asking for more information"],correct:2,explain:"Banks NEVER block accounts via SMS links. This is 100% phishing. Delete and if worried, call your bank's official number."},
+  {q:"A caller says he is from 'CBI' and your Aadhaar is linked to money laundering. He says pay ₹10,000 to clear your name. This is:",opts:["A real CBI investigation — cooperate","A Digital Arrest scam — hang up immediately","A genuine government warning","A telecom security alert"],correct:1,explain:"Digital Arrest is one of India's biggest scams. Real CBI/police never call asking for money. Hang up and call 1930."},
+  {q:"Your WhatsApp contact sends: 'Emergency! Send ₹5000 on this new number, explain later'. You should:",opts:["Send immediately — it is your contact","Call the person directly on their saved number first","Ask them to explain over WhatsApp chat","Ignore the message entirely"],correct:1,explain:"WhatsApp accounts get hacked frequently. Always call directly before sending money, no matter how urgent the text seems."},
+  {q:"Which password is the most secure?",opts:["MyName1990!","India@2024","xK#9!mP$Lq2@","correcthorsebatterystaple"],correct:2,explain:"Random combinations of uppercase, lowercase, numbers and special symbols with no recognizable words are strongest."},
+  {q:"You get a WhatsApp job offer: ₹50,000/month work from home — just pay ₹2000 registration fee first. This is:",opts:["A real opportunity — pay the fee quickly","A job scam — legitimate companies never charge candidates any fee","A network marketing scheme worth exploring","A government employment scheme"],correct:1,explain:"Any job that requires you to pay a fee upfront is a scam without exception. Real employers pay you, not the other way around."},
+  {q:"A website shows a green padlock (HTTPS). Does this guarantee the site is safe?",opts:["Yes — HTTPS means it is a legitimate and safe site","No — HTTPS only encrypts the connection, not prove legitimacy","Yes — hackers cannot access HTTPS sites at all","Only if the URL ends in .gov.in"],correct:1,explain:"Scam websites use HTTPS too. It only means your connection to that site is encrypted. Always verify the full URL carefully."},
+  {q:"You notice your Aadhaar has been used for a loan you never took. What is your FIRST step?",opts:["Wait and see if EMI notices arrive","Go to myaadhaar.uidai.gov.in and lock biometrics immediately, then file complaint","Call the bank that issued the loan","Post about it on social media for help"],correct:1,explain:"Lock your Aadhaar biometrics immediately to stop further misuse, then file complaints with police, UIDAI and cybercrime.gov.in."},
+  {q:"You receive an email from your CEO: 'Urgent — buy ₹50,000 in Amazon gift cards immediately and send me the codes.' You should:",opts:["Buy them right away — CEO said urgent","Call your CEO directly on their known phone number to verify","Reply to the email asking for approval documents","Forward the email to HR department"],correct:1,explain:"This is a Business Email Compromise (BEC) attack. CEOs never request gift cards by email. Always call to verify any unusual request."},
+];
+
+let currentQ=0,answers={},score=0;
+function renderQuiz(){
+  const body=document.getElementById('quizBody');
+  body.innerHTML='';
+  const q=questions[currentQ];
+  const div=document.createElement('div');
+  div.innerHTML=`<div class="quiz-q-num">QUESTION ${currentQ+1} OF ${questions.length}</div><div class="quiz-q-text">${q.q}</div><div class="quiz-options">${q.opts.map((o,i)=>`<div class="quiz-opt" onclick="selectQuizOpt(this,${i})"><span class="opt-key">[${String.fromCharCode(65+i)}]</span>${o}</div>`).join('')}</div><div class="quiz-nav">${currentQ>0?`<button class="quiz-back" onclick="prevQ()">← BACK</button>`:`<span></span>`}<button class="quiz-next" id="qNext" disabled onclick="nextQ()">${currentQ===questions.length-1?'SEE RESULT →':'NEXT →'}</button></div>`;
+  body.appendChild(div);
+  document.getElementById('quizStepLabel').textContent=`${currentQ+1} / ${questions.length}`;
+  document.getElementById('quizProgress').style.width=((currentQ/questions.length)*100)+'%';
+  if(answers[currentQ]!==undefined){body.querySelectorAll('.quiz-opt')[answers[currentQ]].classList.add('selected');document.getElementById('qNext').disabled=false;}
+}
+function selectQuizOpt(el,idx){document.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');answers[currentQ]=idx;document.getElementById('qNext').disabled=false;}
+function nextQ(){if(currentQ<questions.length-1){currentQ++;renderQuiz();}else showQuizResult();}
+function prevQ(){if(currentQ>0){currentQ--;renderQuiz();}}
+function showQuizResult(){
+  score=0;questions.forEach((q,i)=>{if(answers[i]===q.correct)score++;});
+  document.getElementById('quizBody').style.display='none';
+  document.getElementById('quizProgress').style.width='100%';
+  const res=document.getElementById('quizResult');
+  const pct=Math.round((score/questions.length)*100);
+  let title,desc,color;
+  if(pct>=80){title="Cyber Safe! 🛡️";desc="Excellent awareness. You know how to protect yourself. Share this site with your family and friends.";color="var(--green)";}
+  else if(pct>=50){title="Needs Improvement ⚠️";desc="You have basic awareness but there are dangerous gaps. Read through all threats and tips on this page carefully.";color="var(--yellow)";}
+  else{title="High Risk! 🚨";desc="You are at serious risk of being scammed. Please read everything on this site and share with family today.";color="var(--red)";}
+  const wrongOnes=questions.filter((q,i)=>answers[i]!==q.correct);
+  res.innerHTML=`<div class="result-score-wrap"><div class="result-score" style="border-color:${color};box-shadow:0 0 20px ${color}33"><div class="score-num" style="color:${color}">${score}/${questions.length}</div><div class="score-label">SCORE</div></div><div><div class="result-title">${title}</div><div class="result-desc">${desc}</div></div></div>${wrongOnes.length>0?`<div style="font-family:var(--mono);font-size:0.68rem;color:var(--muted);margin-bottom:0.6rem">// WHAT YOU MISSED:</div><div class="result-tips">${wrongOnes.map(q=>`<div class="result-tip">${q.explain}</div>`).join('')}</div>`:''}<button class="retake-btn" onclick="retakeQuiz()">↺ RETAKE TEST</button>`;
+  res.classList.add('show');
+}
+function retakeQuiz(){currentQ=0;answers={};score=0;document.getElementById('quizBody').style.display='block';document.getElementById('quizResult').classList.remove('show');document.getElementById('quizResult').innerHTML='';renderQuiz();}
+renderQuiz();
+
+// TIPS
+const tips=[
+  {num:"01",title:"Use Strong Unique Passwords",desc:"Never reuse passwords. Use Bitwarden (free) to generate and store a unique password for every account. Strong passwords have 12+ characters with uppercase, lowercase, numbers and symbols — no real words."},
+  {num:"02",title:"Enable Two-Factor Authentication (2FA)",desc:"Turn on 2FA on every account — Gmail, Instagram, WhatsApp, net banking. Use an authenticator app (Google Authenticator or Authy) rather than SMS 2FA whenever possible — it is far more secure."},
+  {num:"03",title:"Never Share OTP With Anyone",desc:"No bank, insurance company, TRAI, government body or legitimate company will ever ask for your OTP over a call or SMS. Not ever. If asked — hang up immediately, it is always a scam."},
+  {num:"04",title:"Lock Your Aadhaar Biometrics",desc:"Visit myaadhaar.uidai.gov.in and lock your biometrics. This prevents anyone from using your fingerprint data at a bank branch or SIM shop to commit fraud in your name without your presence."},
+  {num:"05",title:"Keep All Software Updated",desc:"Security patches fix known vulnerabilities. Always keep your phone operating system, laptop OS and all apps updated. Attackers actively scan for and target devices running outdated software versions."},
+  {num:"06",title:"Maintain Regular Data Backups",desc:"Keep 3 copies of important data: one on your device, one on an external drive and one in cloud storage. If ransomware hits or your device is lost, you can recover everything without paying criminals."},
+  {num:"07",title:"Use a VPN on Public WiFi",desc:"Never do banking or access sensitive accounts on public WiFi without a VPN. Use ProtonVPN or Windscribe — both have free tiers. Without a VPN, your data can be intercepted easily on open networks."},
+  {num:"08",title:"Think Before You Click",desc:"Hover over any link before clicking to see the actual destination URL. If a message creates fear, urgency or excitement — it is a classic manipulation tactic. Always take time to verify before taking action."},
+  {num:"09",title:"Secure Your WhatsApp Account",desc:"Enable 2-step verification in WhatsApp Settings > Account > Two-step verification. Set profile photo and last seen to My Contacts only. Never share your 6-digit WhatsApp registration code with anyone."},
+  {num:"10",title:"Audit App Permissions Regularly",desc:"Go to phone Settings > Apps and review what permissions each app has. A flashlight app does not need your camera, contacts or location. Revoke any permissions that seem unnecessary or excessive."},
+  {num:"11",title:"Use a Dedicated Email for Finance",desc:"Create a separate email address used exclusively for banking, government and insurance accounts — never for social media or shopping. This significantly limits your exposure if one account is breached."},
+  {num:"12",title:"Always Verify Before Transferring Money",desc:"Call the person directly on their known number before any money transfer — even if the request comes from a known WhatsApp contact, email or call. Accounts and phones get compromised constantly."},
+  {num:"13",title:"Enable All Transaction Alerts",desc:"Enable SMS and email alerts for every single transaction on all bank accounts and cards. This allows you to spot unauthorized transactions within minutes and freeze your account before more damage is done."},
+  {num:"14",title:"Educate Elderly Family Members",desc:"Senior citizens are the primary targets of cybercriminals in India. Regularly teach parents and grandparents about UPI fraud, digital arrest scams, fake CBI calls, lottery scams and KYC fraud."},
+  {num:"15",title:"Use Reverse Image Search",desc:"If someone online sends a photo claiming to be them, right-click and search the image on Google Images. Romance scammers and job fraudsters consistently use stolen photos of attractive or professional-looking people."},
+  {num:"16",title:"Monitor Your CIBIL Credit Score",desc:"Check your CIBIL score at cibil.com every month. Unauthorized loans taken in your name will appear here. Early detection can prevent serious long-term financial damage and legal complications."},
+  {num:"17",title:"Secure Your Home WiFi Router",desc:"Change your router's default admin username and password immediately. Keep firmware updated. Use WPA3 or WPA2 encryption. Create a separate guest network for visitors and for all IoT smart devices."},
+  {num:"18",title:"Tighten Social Media Privacy Settings",desc:"Review your Facebook, Instagram and LinkedIn privacy settings thoroughly. Limit who can see your posts, phone number and email address. Cybercriminals use social profiles to build targeted attack profiles."},
+  {num:"19",title:"Report Cybercrime Immediately",desc:"Call 1930 or file at cybercrime.gov.in within 24 hours of being scammed. Speed dramatically increases the chance of recovering lost money. You will not get in trouble for reporting — you are the victim."},
+  {num:"20",title:"Install Reputable Antivirus Software",desc:"Use trusted antivirus on all devices — Malwarebytes, Kaspersky Free or Windows Defender (built-in and underrated). Keep real-time protection always enabled and run full scans at least once a month."},
+  {num:"21",title:"Check Have I Been Pwned",desc:"Go to haveibeenpwned.com and enter your email addresses. This free service tells you if your data has been exposed in any known breach. Change any compromised passwords immediately."},
+  {num:"22",title:"Use Masked Aadhaar for Verification",desc:"Download your masked Aadhaar from UIDAI portal — it shows only the last 4 digits. Use this version whenever a shop, hotel or service asks for ID proof instead of your full Aadhaar card."},
+  {num:"23",title:"Set Up a Family Emergency Code Word",desc:"Agree on a secret code word with your family for voice verification. If anyone calls claiming to be a family member in emergency, use the code word to verify identity before sending any money."},
+  {num:"24",title:"Freeze Credit When Not Needed",desc:"If you are not actively applying for loans or credit cards, freeze your credit file with CIBIL and other bureaus. This prevents criminals from opening credit in your name even if they have your details."},
+  {num:"25",title:"Be Cautious With QR Codes",desc:"Never scan QR codes from unknown sources or from stickers placed over original QR codes. Criminals paste fake QR stickers on real merchant codes in shops and restaurants to steal payments."},
+];
+
+const tipsGrid=document.getElementById('tipsGrid');
+tips.forEach(t=>{
+  const card=document.createElement('div');
+  card.className='tip-card';
+  card.innerHTML=`<div class="tip-num">${t.num}</div><div class="tip-title">${t.title}</div><div class="tip-desc">${t.desc}</div>`;
+  tipsGrid.appendChild(card);
+});
+
+// IMPROVED SCAM CHECKER
+const scamPatterns=[
+  {pattern:/\botp\b/i,weight:4,label:'OTP request',sev:'red'},
+  {pattern:/\bpin\b.{0,20}(share|send|enter|give|tell)/i,weight:4,label:'PIN sharing request',sev:'red'},
+  {pattern:/digital.?arrest/i,weight:6,label:'Digital arrest scam',sev:'red'},
+  {pattern:/processing.?fee|registration.?fee|activation.?fee|joining.?fee/i,weight:5,label:'Upfront fee demand',sev:'red'},
+  {pattern:/\b(cbi|crime.?branch|enforcement.?directorate|narcotics|customs.?officer)\b/i,weight:4,label:'Fake authority impersonation',sev:'red'},
+  {pattern:/(won|winner|congratulations).{0,40}(prize|lottery|lucky|crore|lakh)/i,weight:5,label:'Lottery/prize scam',sev:'red'},
+  {pattern:/\b(bitcoin|crypto|usdt|tether|wallet.?address|binance)\b/i,weight:4,label:'Crypto demand',sev:'red'},
+  {pattern:/gift.?card|itunes|amazon.?card|google.?play.?card|steam.?card/i,weight:6,label:'Gift card demand',sev:'red'},
+  {pattern:/(update|verify|complete).{0,20}kyc/i,weight:4,label:'Fake KYC request',sev:'red'},
+  {pattern:/account.{0,15}(block|suspend|close|deactivat)/i,weight:3,label:'Account threat',sev:'red'},
+  {pattern:/nude|naked|intimate.?video|private.?photo|explicit.{0,20}(share|leak|viral)/i,weight:6,label:'Sextortion attempt',sev:'red'},
+  {pattern:/aadhaar.{0,30}(share|send|link|verify|update)/i,weight:4,label:'Aadhaar harvesting',sev:'red'},
+  {pattern:/pan.{0,20}(share|send|verify|update)/i,weight:3,label:'PAN card harvesting',sev:'red'},
+  {pattern:/refund.{0,30}(claim|receive|process|get)/i,weight:3,label:'Fake refund lure',sev:'red'},
+  {pattern:/remote.?access|anydesk|teamviewer.{0,20}(install|download)/i,weight:5,label:'Remote access request',sev:'red'},
+  // Medium flags
+  {pattern:/urgent|immediately|expire.{0,10}today|last.?chance|within.{0,10}hour/i,weight:2,label:'Urgency manipulation',sev:'yellow'},
+  {pattern:/work.?from.?home.{0,30}earn|earn.{0,20}daily.{0,20}₹|passive.?income.{0,20}guarantee/i,weight:3,label:'Fake work from home offer',sev:'yellow'},
+  {pattern:/(tinyurl|bit\.ly|t\.me\/|shorturl|rb\.gy|cutt\.ly)/i,weight:2,label:'Shortened/suspicious URL',sev:'yellow'},
+  {pattern:/guaranteed.{0,15}(return|profit|income|interest)/i,weight:4,label:'Illegal guaranteed return promise',sev:'yellow'},
+  {pattern:/double.{0,10}(money|investment|amount)/i,weight:3,label:'Money doubling scheme',sev:'yellow'},
+  {pattern:/click.{0,10}here|tap.{0,10}here|follow.{0,10}link/i,weight:2,label:'Suspicious link prompt',sev:'yellow'},
+  {pattern:/sim.{0,10}(block|suspend|expire)/i,weight:3,label:'Fake SIM block threat',sev:'yellow'},
+  {pattern:/\b(trai|telecom|dot).{0,30}(block|disconnect|suspend|notice)/i,weight:4,label:'Fake TRAI/telecom threat',sev:'yellow'},
+];
+
+const legitimateDomains=['sbi.co.in','hdfcbank.com','icicibank.com','axisbank.com','kotak.com','npci.org.in','gov.in','uidai.gov.in','irctc.co.in','incometax.gov.in','digilocker.gov.in','nsdl.com','sebi.gov.in','rbi.org.in','cert-in.org.in'];
+
+function checkScam(){
+  const input=document.getElementById('checkerInput').value.trim();
+  const res=document.getElementById('checkerResult');
+  if(!input){res.className='checker-result show warn';res.innerHTML='<div class="checker-verdict warn">⚠ PLEASE ENTER A MESSAGE TO SCAN</div>';return;}
+  let totalWeight=0,redFlags=[],yellowFlags=[];
+  const isLegit=legitimateDomains.some(d=>input.toLowerCase().includes(d));
+  scamPatterns.forEach(p=>{if(p.pattern.test(input)){totalWeight+=p.weight;if(p.sev==='red')redFlags.push(p.label);else yellowFlags.push(p.label);}});
+  const flagsHTML=(flags,cls)=>flags.map(f=>`<span class="${cls}">${f}</span>`).join('');
+  res.classList.add('show');
+  if(isLegit&&totalWeight<=2){
+    res.className='checker-result show safe';
+    res.innerHTML=`<div class="checker-verdict safe">✓ APPEARS LEGITIMATE</div><div class="checker-msg">This contains a known legitimate domain. However, still verify by going directly to the official website yourself — never click links in any message even if it looks real.</div>`;
+  } else if(redFlags.length>=2||totalWeight>=7){
+    res.className='checker-result show danger';
+    res.innerHTML=`<div class="checker-verdict danger">⛔ HIGH SCAM RISK — DO NOT RESPOND</div><div class="checker-msg">This message has ${redFlags.length+yellowFlags.length} scam indicator(s). Do NOT click any links, call any number, share any information or send any money. Report to 1930 or cybercrime.gov.in immediately.</div><div class="checker-flags">${flagsHTML(redFlags,'flag-red')}${flagsHTML(yellowFlags,'flag-yellow')}</div>`;
+  } else if(redFlags.length>=1||yellowFlags.length>=2||totalWeight>=3){
+    res.className='checker-result show warn';
+    res.innerHTML=`<div class="checker-verdict warn">⚠ SUSPICIOUS — PROCEED WITH EXTREME CAUTION</div><div class="checker-msg">This message has suspicious characteristics. Verify through official channels only before taking any action. Never share personal details, OTP or send money based on this.</div><div class="checker-flags">${flagsHTML(redFlags,'flag-red')}${flagsHTML(yellowFlags,'flag-yellow')}</div>`;
+  } else {
+    res.className='checker-result show safe';
+    res.innerHTML=`<div class="checker-verdict safe">✓ NO OBVIOUS PATTERNS DETECTED</div><div class="checker-msg">No common scam keywords were found. Remember: this tool has limitations and cannot detect all scams. Sophisticated scams may not trigger keywords. If something feels wrong — trust your instincts and call 1930.</div>`;
+  }
+}
+</script>
+</body>
+</html>
